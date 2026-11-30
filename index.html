@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Miguel López | Alcalde de El Tambo 2027</title>
+  <title>Luis Miguel López · Lista 17 | Gracias de corazón, El Tambo</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,944 +36,247 @@
   </script>
   <link rel="stylesheet" href="css/styles.css">
   <style>
-    .hero-badge-dynamic {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
+    @keyframes loopLeft {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
-    .typewriter-span {
-      display: inline-block;
-      white-space: nowrap;
+    @keyframes loopRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0%, 0, 0); }
+    }
+    .galeria-loop-left {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: loopLeft 38s linear infinite;
+    }
+    .galeria-loop-right {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: loopRight 42s linear infinite;
+    }
+    .galeria-loop-left,
+    .galeria-loop-left:hover,
+    .galeria-loop-right,
+    .galeria-loop-right:hover {
+      animation-play-state: running !important;
     }
   </style>
 </head>
 <body class="bg-tambo-light text-tambo-dark font-sans antialiased selection:bg-tambo-green selection:text-white overflow-x-hidden relative min-h-screen">
-  <!-- Fondo Estable y Limpio -->
+
+  <!-- Fondo ambiental suave -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] top-[-100px] left-[-100px] bg-red-500/10 rounded-full blur-[100px] sm:blur-[120px]"></div>
-    <div class="absolute w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bottom-[-100px] right-[-100px] bg-green-500/10 rounded-full blur-[120px] sm:blur-[140px]"></div>
+    <div class="absolute w-[360px] sm:w-[520px] h-[360px] sm:h-[520px] top-[-120px] left-[-120px] bg-red-500/10 rounded-full blur-[110px]"></div>
+    <div class="absolute w-[420px] sm:w-[620px] h-[420px] sm:h-[620px] bottom-[-120px] right-[-120px] bg-green-500/10 rounded-full blur-[130px]"></div>
   </div>
-  <!-- Navbar Flotante -->
-  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-2 sm:py-3 px-3 sm:px-8">
-    <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md rounded-2xl px-3.5 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between shadow-lg border border-slate-100">
-      <a href="#inicio" class="flex items-center gap-2 sm:gap-3 group shrink-0">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-tambo-red via-tambo-green to-emerald-500 p-[2px] shadow-md group-hover:scale-105 transition-transform">
+
+  <!-- Navbar superior limpio (sin botones de redes) -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-2.5 sm:py-3.5 px-3 sm:px-8">
+    <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-md rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-lg border border-slate-100">
+      <a href="#comunicado" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-tambo-red via-tambo-green to-emerald-500 p-[2px] shadow-md">
           <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-            <i class="fa-solid fa-flag text-tambo-red text-xs sm:text-base"></i>
+            <span class="font-display font-black text-tambo-red text-xs sm:text-sm">17</span>
           </div>
         </div>
         <div class="leading-none">
-          <span class="font-display font-black text-xs sm:text-lg tracking-tight text-slate-900 block">MIGUEL LÓPEZ</span>
-          <span class="text-[8px] sm:text-[10px] tracking-widest text-tambo-green font-bold uppercase mt-0.5 block">El Tambo · Cañar</span>
+          <span class="font-display font-black text-xs sm:text-base tracking-tight text-slate-900 block">LUIS MIGUEL LÓPEZ</span>
+          <span class="text-[9px] sm:text-[10px] tracking-widest text-tambo-green font-bold uppercase mt-0.5 block">El Tambo · Cañar</span>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-        <a href="#inicio" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/60 transition-colors">Inicio</a>
-        <a href="#quien-es" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/60 transition-colors">Liderazgo</a>
-        <a href="#simulacion-voto" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/60 transition-colors">Papeleta</a>
-        <a href="#propuestas" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/60 transition-colors">Propuestas</a>
-        <a href="#recursos" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/60 transition-colors">Sustento</a>
-        <a href="#roadmap" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/60 transition-colors">Roadmap</a>
+
+      <nav class="flex items-center gap-1 sm:gap-3 text-[11px] sm:text-xs font-bold text-slate-700 uppercase tracking-wider">
+        <a href="#comunicado" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/70 transition-colors">Comunicado</a>
+        <a href="#experiencias" class="px-3 py-2 rounded-lg hover:text-tambo-red hover:bg-red-50/70 transition-colors">Nuestras Vivencias</a>
       </nav>
-      <!-- Botón SÚMATE Desplegable -->
-      <div class="relative inline-block text-left group-sumate shrink-0">
-        <button id="btnSumate" type="button" class="bg-tambo-red hover:bg-red-700 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-3 sm:px-4 py-2 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-1.5 sm:gap-2 cursor-pointer focus:outline-none" aria-expanded="false">
-          <span>Súmate</span>
-          <i id="iconSumateArrow" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-300"></i>
-        </button>
-        <div id="menuSumate" class="hidden absolute right-0 mt-2 w-52 sm:w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50 transition-all duration-200 transform origin-top-right">
-          <div class="px-4 py-2 border-b border-slate-100">
-            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Únete a la campaña</p>
-          </div>
-          <div class="py-1">
-            <a href="https://chat.whatsapp.com/CqIVBBFbPhqBV8ubm4bNtJ?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
-              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
-              <span>Grupo de WhatsApp</span>
-            </a>
-            <a href="https://www.facebook.com/share/1Hq8umj994/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
-              <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs shrink-0"><i class="fa-brands fa-facebook-f"></i></div>
-              <span>Facebook</span>
-            </a>
-            <a href="https://www.tiktok.com/@miguel_l78?_r=1&_t=ZS-9AfvGUDpd6C" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-              <div class="w-6 h-6 rounded-full bg-slate-100 text-slate-900 flex items-center justify-center text-xs shrink-0"><i class="fa-brands fa-tiktok"></i></div>
-              <span>TikTok Oficial</span>
-            </a>
-            <a href="https://www.instagram.com/miguel.lopez1912?srtk=OHRwZGl0ZHAxa2Nw" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-pink-50 hover:text-pink-600 transition-colors">
-              <div class="w-6 h-6 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-xs shrink-0"><i class="fa-brands fa-instagram"></i></div>
-              <span>Instagram</span>
-            </a>
-          </div>
-        </div>
-      </div>
     </div>
   </header>
-  <main class="relative z-10 pt-16 sm:pt-20">
-    <!-- SECCIÓN 1: HERO -->
-    <section id="inicio" class="sec-hero relative w-full flex flex-col justify-between items-center px-3 sm:px-6 overflow-hidden pt-2 sm:pt-4 pb-2 sm:pb-3 bg-slate-900 z-10">
-      <div class="max-w-4xl mx-auto text-center relative z-20 my-1 sm:my-2">
-        <div class="hero-badge-dynamic px-4 sm:px-6 py-1.5 sm:py-2 rounded-full bg-slate-900/90 backdrop-blur-md border border-white/30 text-[11px] sm:text-base font-display font-extrabold text-white shadow-xl mx-auto">
-          <span class="tracking-wide">Por un Tambo&nbsp;<span id="typewriter-word" class="typewriter-span text-red-500 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] text-[11px] sm:text-base font-black"></span></span>
-        </div>
-      </div>
-      <div class="relative w-full max-w-5xl mx-auto rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border border-slate-800 z-10 my-1">
-        <img src="assets/img/miguel-consejales.jpg" alt="Miguel López y equipo El Tambo" class="w-full h-auto object-cover block">
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950/60 pointer-events-none"></div>
-      </div>
-      <div class="w-full max-w-xl mx-auto flex flex-row items-center justify-center gap-2 sm:gap-4 relative z-20 my-1 sm:my-2 px-2">
-        <a href="#propuestas" class="flex-1 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-red-950/80 hover:bg-red-900 backdrop-blur-md text-white text-[10px] sm:text-sm font-extrabold shadow-xl border-2 border-red-500 transition-all text-center tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-          <i class="fa-solid fa-file-contract mr-1 text-red-400"></i> Plan de Gobierno
-        </a>
-        <a href="#novedades" class="flex-1 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md text-white text-[10px] sm:text-sm font-extrabold shadow-xl border-2 border-white/90 transition-all text-center tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-          <i class="fa-solid fa-bolt mr-1 text-amber-400"></i> Ver Novedades
-        </a>
-      </div>
-    </section>
-    <!-- SECCIÓN 2: ¿Quién es Miguel López? -->
-    <section id="quien-es" class="py-14 sm:py-20 px-4 sm:px-6 bg-white relative z-20 font-jakarta">
-      <div class="max-w-4xl mx-auto space-y-8 sm:space-y-10">
-        <div class="text-center max-w-3xl mx-auto space-y-3">
-          <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-1 rounded-full mx-auto">
-            <span class="w-2 h-2 rounded-full bg-tambo-red animate-pulse"></span>
-            <span class="text-[11px] sm:text-xs font-bold text-tambo-red uppercase tracking-wider">Liderazgo Cercano</span>
+
+  <main class="relative z-10 pt-24 sm:pt-28">
+    <!-- ==========================================
+         SECCIÓN 1: COMUNICADO ÍNTIMO DE AGRADECIMIENTO
+         ========================================== -->
+    <section id="comunicado" class="py-8 sm:py-16 px-4 sm:px-6 relative z-20">
+      <div class="max-w-3xl mx-auto">
+        <article class="bg-white rounded-3xl p-6 sm:p-12 md:p-14 shadow-2xl border border-slate-200/90 relative overflow-hidden">
+          <!-- Franja superior sutil -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-tambo-red via-amber-500 to-tambo-green"></div>
+
+          <!-- Encabezado de carta / comunicado -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-6 mb-8 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+            <span class="text-tambo-red font-black">Comunicado a nuestra gente</span>
+            <span>El Tambo · 13 Comunidades</span>
           </div>
-          <h2 class="text-2xl sm:text-5xl font-display font-bold text-slate-900 tracking-tight leading-tight">
-            ¿Quién es Miguel López?
-          </h2>
-          <p class="text-sm sm:text-lg font-medium text-slate-600 leading-relaxed">
-            Una vida de trabajo, raíces profundas y compromiso firme con El Tambo.
-          </p>
-        </div>
-        <div class="about-card-container p-3.5 sm:p-6 rounded-2xl border border-slate-200 text-center relative shadow-xl max-w-3xl mx-auto overflow-hidden bg-slate-900">
-          <video class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-40" autoplay muted loop playsinline preload="auto">
-            <source src="assets/video/portada-fondo.mp4" type="video/mp4">
-            Tu navegador no soporta video de fondo.
-          </video>
-          <div class="absolute top-3 right-3 sm:top-5 sm:right-5 bg-tambo-green text-white text-[10px] sm:text-[11px] font-extrabold px-3.5 py-1 rounded-full shadow-lg z-30 uppercase tracking-wider">
-            El Tambo 2027
+
+          <!-- Título íntimo -->
+          <div class="space-y-3 mb-8">
+            <h1 class="text-2xl sm:text-4xl md:text-[42px] font-display font-black text-slate-900 tracking-tight leading-[1.15]">
+              Cuando se camina con el corazón, <span class="text-tambo-red">nadie vuelve igual a casa.</span>
+            </h1>
+            <p class="text-sm sm:text-base font-medium text-slate-500">
+              Una carta abierta de Luis Miguel López y el equipo de la Lista 17 para todo el cantón El Tambo.
+            </p>
           </div>
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 shadow-2xl bg-slate-950 border border-white/20 z-10 group">
-            <div id="videoPosterOverlay" class="absolute inset-0 z-30 bg-cover bg-center transition-opacity duration-500" style="background-image: url('assets/img/miguel-portada.jpg');">
-              <div class="absolute inset-0 bg-slate-950/40 pointer-events-none"></div>
-            </div>
-            <video id="videoQuienSoy" class="w-full h-full object-cover relative z-10 cursor-pointer" preload="metadata">
-              <source src="assets/video/quien-soy.mp4" type="video/mp4">
-              Tu navegador no soporta la reproducción de video HTML5.
-            </video>
-            <div id="containerPlayBtn" class="absolute inset-0 flex items-center justify-center z-40 cursor-pointer">
-              <div class="relative flex items-center justify-center">
-                <div class="absolute w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-tambo-red/60 animate-ping pointer-events-none"></div>
-                <button id="btnPlayQuienSoy" type="button" class="relative z-10 w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-tambo-red text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform cursor-pointer border-2 border-white/90" title="Reproducir video">
-                  <i class="fa-solid fa-play text-xl sm:text-3xl ml-0.5"></i>
-                </button>
-              </div>
-            </div>
-            <div id="videoControlsBar" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-2.5 sm:p-3 z-40 flex items-center gap-2 sm:gap-3 opacity-0 transition-opacity duration-300 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto">
-              <button id="btnTogglePlay" type="button" class="text-white hover:text-tambo-red text-xs sm:text-sm w-7 h-7 flex items-center justify-center transition-colors cursor-pointer" title="Pausar / Reproducir">
-                <i class="fa-solid fa-pause"></i>
-              </button>
-              <div class="flex-1 flex items-center gap-2">
-                <span id="currentTimeDisplay" class="text-[9px] sm:text-[10px] font-bold text-white/90">0:00</span>
-                <input id="videoSeekBar" type="range" min="0" max="100" value="0" step="0.1" class="w-full h-1.5 bg-white/30 rounded-lg appearance-none cursor-pointer accent-tambo-red">
-                <span id="durationDisplay" class="text-[9px] sm:text-[10px] font-bold text-white/90">0:00</span>
-              </div>
-              <button id="btnFullscreen" type="button" class="text-white hover:text-tambo-red text-xs sm:text-sm w-7 h-7 flex items-center justify-center transition-colors cursor-pointer" title="Pantalla completa">
-                <i class="fa-solid fa-expand"></i>
-              </button>
-            </div>
-          </div>
-          <div class="relative z-10 pt-1 space-y-0.5">
-            <h3 class="font-display font-black text-lg sm:text-2xl text-white tracking-tight drop-shadow-md">Miguel López</h3>
-            <p class="text-[11px] sm:text-xs text-red-300 font-extrabold uppercase tracking-widest drop-shadow">Candidato a la Alcaldía</p>
-          </div>
-        </div>
-        <div class="max-w-3xl mx-auto space-y-5 text-slate-700 text-sm sm:text-lg leading-relaxed">
-          <p class="typing-paragraph" data-text="Miguel López no es un político improvisado; es un hombre de territorio, nacido y criado en nuestra tierra Tambeña. Conoce de cerca el esfuerzo del agricultor, el sueño de los jóvenes y la valentía de las mujeres emprendedoras de nuestras comunidades y barrios urbanos."></p>
-          <p class="typing-paragraph" data-text="Su trayectoria se define por una sola premisa: servir con honestidad y transformar con hechos, no con promesas vacías. Hoy encabeza un movimiento ciudadano que busca devolverle a El Tambo el sitial de orgullo que le corresponde en la provincia del Cañar."></p>
-        </div>
-      </div>
-    </section>
-    <!-- SECCIÓN 3: Simulación de Papeleta Oficial -->
-    <section id="simulacion-voto" class="py-10 sm:py-20 bg-slate-100 text-slate-900 border-t border-slate-200 relative z-20">
-      <div class="max-w-6xl mx-auto px-2 sm:px-6 text-center">
-        <div class="max-w-2xl mx-auto mb-6 sm:mb-10 space-y-2 px-2">
-          <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-1 rounded-full shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-tambo-red animate-pulse"></span>
-            <span class="text-[10px] sm:text-sm font-bold text-tambo-red uppercase tracking-widest">Simulador Papeleta Oficial 2027</span>
-          </div>
-          <h2 class="text-xl sm:text-4xl font-display font-extrabold tracking-tight text-slate-900">
-            Así votaremos por el Cambio en El Tambo
-          </h2>
-          <p class="text-slate-600 text-xs sm:text-base">
-            Toca el casillero de <strong class="text-slate-900">Miguel López (Lista 17)</strong> para simular tu voto.
-          </p>
-        </div>
-        
-        <div id="papeletaContainer" class="w-full bg-white rounded-xl sm:rounded-2xl shadow-xl border-2 sm:border-4 border-slate-300 p-2 sm:p-8 relative text-left bg-cover bg-center" style="background-image: url('assets/img/papeleta-bg.jpg');">
-          <div class="absolute inset-0 bg-white/93 backdrop-blur-[1px] rounded-xl sm:rounded-2xl pointer-events-none"></div>
-          <div class="relative z-10 space-y-3 sm:space-y-6">
-            <div class="flex justify-between items-center border-b-2 border-slate-300 pb-2 sm:pb-5 gap-2">
-              <div class="flex items-center gap-1.5 sm:gap-4">
-                <img src="assets/img/escudo-ecuador.jpg" alt="Ecuador" class="w-8 h-8 sm:w-16 sm:h-16 object-contain" />
-                <div class="text-left leading-tight">
-                  <span class="text-[7px] sm:text-xs font-bold text-slate-500 uppercase block">República del Ecuador</span>
-                  <span class="text-[8px] sm:text-sm font-extrabold text-slate-800 block">Seccionales 2027</span>
-                </div>
-              </div>
-              <div class="text-center leading-tight">
-                <h3 class="font-display font-black text-[11px] sm:text-2xl text-slate-900 tracking-tight">ALCALDESA / ALCALDE</h3>
-                <h4 class="font-display font-extrabold text-[10px] sm:text-lg text-tambo-red">EL TAMBO - CAÑAR</h4>
-              </div>
-              <div class="flex items-center gap-1.5 sm:gap-4">
-                <div class="text-right leading-tight hidden xs:block">
-                  <span class="text-[7px] sm:text-xs font-bold text-slate-500 uppercase block">CNE Ecuador</span>
-                  <span class="text-[8px] sm:text-sm font-extrabold text-tambo-red block">¡Democracia!</span>
-                </div>
-                <img src="assets/img/logo-cne.jpg" alt="CNE" class="w-10 h-10 sm:w-20 sm:h-20 object-contain drop-shadow-sm" />
-              </div>
-            </div>
-            
-            <div class="bg-slate-100 border-2 border-slate-300 text-center py-1.5 sm:py-3 px-2 rounded-lg shadow-inner">
-              <p class="text-[9px] sm:text-base font-black text-slate-800 uppercase tracking-wide">
-                SE ELIGE UNA (1) LISTA DE ALCALDESA / ALCALDE
+
+          <!-- Cuerpo del comunicado con cercanía humana -->
+          <div class="space-y-5 text-slate-700 text-sm sm:text-[16px] leading-[1.8]">
+            <p>
+              Queridos vecinos, amigos y familias de El Tambo:
+            </p>
+
+            <p>
+              Hoy, con la serenidad que deja haberlo entregado todo sin guardarnos nada, quiero escribirles no desde la formalidad de una candidatura, sino desde el agradecimiento más sincero de un tambeño que caminó junto a los suyos.
+            </p>
+
+            <p>
+              Durante estos meses no fuimos simplemente un equipo tocando puertas; <strong>nos convertimos en una verdadera familia</strong>. A quienes nos acompañaron bajo el sol y la lluvia, a quienes pusieron su tiempo, su voz, su casa y su cansancio al hombro sin pedir nada a cambio: gracias por sostener este sueño como propio. Cada caravana, cada reunión nocturna y cada abrazo en la calle nos recordó por qué vale la pena amar esta tierra.
+            </p>
+
+            <p>
+              Quiero agradecer de manera muy especial a cada hogar de la cabecera cantonal, de nuestros barrios y de nuestras <strong>13 comunidades</strong> que nos abrieron las puertas de par en par. Gracias por invitarnos a pasar, por ofrecernos un asiento, un café y, sobre todo, el espacio valioso de su tiempo para escucharnos —antes que como candidatos— <strong>como personas de carne y hueso</strong>, permitiéndonos contar quiénes somos, de dónde venimos y presentar nuestras propuestas cara a cara, con respeto y verdad.
+            </p>
+
+            <!-- Bloque de resultado electoral y las 2 concejalías -->
+            <div class="bg-slate-50 border-l-4 border-tambo-red p-5 sm:p-6 rounded-r-2xl my-7 space-y-2.5">
+              <p class="text-xs font-black uppercase tracking-wider text-tambo-red">
+                Nuestro compromiso en el Concejo Cantonal
+              </p>
+              <p class="text-slate-800 text-sm sm:text-[15px] leading-relaxed">
+                En democracia, la voluntad de las urnas se respeta con hidalguía y madurez. Aunque los resultados en la Alcaldía favorecieron a otra tienda política, el respaldo de nuestra gente hizo posible que <strong>dos concejales del Partido Socialista Ecuatoriano (Lista 17)</strong> lleguen al Concejo Municipal de El Tambo. Desde allí honraremos cada conversación tenida en sus hogares, fiscalizando con firmeza y trabajando para que la voz de nuestras comunidades nunca sea ignorada.
               </p>
             </div>
-            
-            <div class="grid grid-cols-6 gap-1 sm:gap-4 items-stretch pb-2">
-              <!-- Lista 1 -->
-              <div class="border border-slate-300 sm:border-2 rounded-lg sm:rounded-xl p-1 sm:p-3 flex flex-col justify-between items-center text-center bg-slate-50/75">
-                <div class="w-full space-y-0.5 sm:space-y-1 pb-1.5 sm:pb-2 border-b border-slate-200">
-                  <span class="text-[6px] sm:text-[10px] font-bold text-slate-600 block uppercase leading-tight h-4 sm:h-8 flex items-center justify-center">Unidad Popular</span>
-                  <span class="font-black text-xs sm:text-2xl text-slate-900 block">2</span>
-                  <div class="h-6 sm:h-14 flex items-center justify-center">
-                    <img src="assets/img/logo-up.jpg" alt="UP" class="max-h-5 sm:max-h-12 max-w-full object-contain" />
-                  </div>
-                </div>
-                <div class="w-full py-1.5 sm:py-4 flex justify-center">
-                  <div class="w-7 h-7 sm:w-16 sm:h-16 bg-white border border-dashed sm:border-2 border-slate-300 rounded-lg flex items-center justify-center shadow-inner">
-                    <span class="text-[8px] sm:text-xs text-slate-400 font-bold">—</span>
-                  </div>
-                </div>
-                <div class="w-full pt-1.5 sm:pt-2 border-t border-slate-200 flex flex-col items-center">
-                  <div class="w-full aspect-square bg-slate-200 rounded-lg overflow-hidden mb-1 shadow-sm max-w-[55px] sm:max-w-[100px]">
-                    <img src="assets/img/candidato-pablo-vega.png" alt="Pablo Vega" class="w-full h-full object-cover" />
-                  </div>
-                  <h5 class="font-bold text-[6px] sm:text-xs text-slate-900 leading-tight">PABLO VEGA</h5>
-                </div>
-              </div>
-              
-              <!-- Lista 2 -->
-              <div class="border border-slate-300 sm:border-2 rounded-lg sm:rounded-xl p-1 sm:p-3 flex flex-col justify-between items-center text-center bg-slate-50/75">
-                <div class="w-full space-y-0.5 sm:space-y-1 pb-1.5 sm:pb-2 border-b border-slate-200">
-                  <span class="text-[6px] sm:text-[10px] font-bold text-slate-600 block uppercase leading-tight h-4 sm:h-8 flex items-center justify-center">Alianza 4-18</span>
-                  <span class="font-black text-[10px] sm:text-2xl text-slate-900 block tracking-tighter">4-18</span>
-                  <div class="h-6 sm:h-14 flex items-center justify-center">
-                    <img src="assets/img/logo-alianza4-18.jpg" alt="4-18" class="max-h-5 sm:max-h-12 max-w-full object-contain" />
-                  </div>
-                </div>
-                <div class="w-full py-1.5 sm:py-4 flex justify-center">
-                  <div class="w-7 h-7 sm:w-16 sm:h-16 bg-white border border-dashed sm:border-2 border-slate-300 rounded-lg flex items-center justify-center shadow-inner">
-                    <span class="text-[8px] sm:text-xs text-slate-400 font-bold">—</span>
-                  </div>
-                </div>
-                <div class="w-full pt-1.5 sm:pt-2 border-t border-slate-200 flex flex-col items-center">
-                  <div class="w-full aspect-square bg-slate-200 rounded-lg overflow-hidden mb-1 shadow-sm max-w-[55px] sm:max-w-[100px]">
-                    <img src="assets/img/candidato-manuel-balboa.png" alt="Manuel Balboa" class="w-full h-full object-cover" />
-                  </div>
-                  <h5 class="font-bold text-[6px] sm:text-xs text-slate-900 leading-tight">MANUEL BALBOA</h5>
-                </div>
-              </div>
-              
-              <!-- Lista 3 -->
-              <div class="border border-slate-300 sm:border-2 rounded-lg sm:rounded-xl p-1 sm:p-3 flex flex-col justify-between items-center text-center bg-slate-50/75">
-                <div class="w-full space-y-0.5 sm:space-y-1 pb-1.5 sm:pb-2 border-b border-slate-200">
-                  <span class="text-[6px] sm:text-[10px] font-bold text-slate-600 block uppercase leading-tight h-4 sm:h-8 flex items-center justify-center">Alianza 6-3</span>
-                  <span class="font-black text-xs sm:text-2xl text-slate-900 block tracking-tighter">6-3</span>
-                  <div class="h-6 sm:h-14 flex items-center justify-center">
-                    <img src="assets/img/logo-alianza6-3.jpg" alt="6-3" class="max-h-5 sm:max-h-12 max-w-full object-contain" />
-                  </div>
-                </div>
-                <div class="w-full py-1.5 sm:py-4 flex justify-center">
-                  <div class="w-7 h-7 sm:w-16 sm:h-16 bg-white border border-dashed sm:border-2 border-slate-300 rounded-lg flex items-center justify-center shadow-inner">
-                    <span class="text-[8px] sm:text-xs text-slate-400 font-bold">—</span>
-                  </div>
-                </div>
-                <div class="w-full pt-1.5 sm:pt-2 border-t border-slate-200 flex flex-col items-center">
-                  <div class="w-full aspect-square bg-slate-200 rounded-lg overflow-hidden mb-1 shadow-sm max-w-[55px] sm:max-w-[100px]">
-                    <img src="assets/img/candidato-carlos-bermeo.png" alt="Carlos Bermeo" class="w-full h-full object-cover" />
-                  </div>
-                  <h5 class="font-bold text-[6px] sm:text-xs text-slate-900 leading-tight">CARLOS BERMEO</h5>
-                </div>
-              </div>
-              
-              <!-- Lista 4 -->
-              <div class="border border-slate-300 sm:border-2 rounded-lg sm:rounded-xl p-1 sm:p-3 flex flex-col justify-between items-center text-center bg-slate-50/75">
-                <div class="w-full space-y-0.5 sm:space-y-1 pb-1.5 sm:pb-2 border-b border-slate-200">
-                  <span class="text-[6px] sm:text-[10px] font-bold text-slate-600 block uppercase leading-tight h-4 sm:h-8 flex items-center justify-center">Mov. ADN</span>
-                  <span class="font-black text-xs sm:text-2xl text-slate-900 block">7</span>
-                  <div class="h-6 sm:h-14 flex items-center justify-center">
-                    <img src="assets/img/logo-adn.jpg" alt="ADN" class="max-h-5 sm:max-h-12 max-w-full object-contain" />
-                  </div>
-                </div>
-                <div class="w-full py-1.5 sm:py-4 flex justify-center">
-                  <div class="w-7 h-7 sm:w-16 sm:h-16 bg-white border border-dashed sm:border-2 border-slate-300 rounded-lg flex items-center justify-center shadow-inner">
-                    <span class="text-[8px] sm:text-xs text-slate-400 font-bold">—</span>
-                  </div>
-                </div>
-                <div class="w-full pt-1.5 sm:pt-2 border-t border-slate-200 flex flex-col items-center">
-                  <div class="w-full aspect-square bg-slate-200 rounded-lg overflow-hidden mb-1 shadow-sm max-w-[55px] sm:max-w-[100px]">
-                    <img src="assets/img/candidato-joseline-tipanta.png" alt="Joseline Tipanta" class="w-full h-full object-cover" />
-                  </div>
-                  <h5 class="font-bold text-[6px] sm:text-xs text-slate-900 leading-tight">JOSELINE TIPANTA</h5>
-                </div>
-              </div>
-              
-              <!-- Lista 5 (MIGUEL LÓPEZ) -->
-              <div class="border-3 sm:border-4 border-tambo-red rounded-xl sm:rounded-2xl p-1.5 sm:p-4 flex flex-col justify-between items-center text-center bg-red-50/90 shadow-2xl relative ring-3 sm:ring-4 ring-red-500/40 transform scale-[1.06] sm:scale-[1.09] z-20">
-                <div class="absolute -top-2.5 sm:-top-4 left-1/2 transform -translate-x-1/2 bg-tambo-red text-white text-[6px] sm:text-[11px] font-black px-1.5 sm:px-4 py-0.5 sm:py-1 rounded-full uppercase tracking-wider shadow-md whitespace-nowrap">
-                  Tu Opción ⭐
-                </div>
-                <div class="w-full space-y-0.5 sm:space-y-1 pb-1.5 sm:pb-2 border-b-2 border-red-200 pt-1">
-                  <span class="text-[7px] sm:text-xs font-black text-tambo-red block uppercase leading-tight h-4 sm:h-8 flex items-center justify-center">P. Socialista</span>
-                  <span class="font-black text-base sm:text-4xl text-tambo-red block drop-shadow-sm">17</span>
-                  <div class="h-7 sm:h-16 flex items-center justify-center px-0.5">
-                    <img src="assets/img/logo-pse.jpg" alt="PSE" class="max-h-6 sm:max-h-14 w-auto max-w-full object-contain drop-shadow" />
-                  </div>
-                </div>
-                
-                <div class="w-full py-2 sm:py-5 flex justify-center">
-                  <button id="casillaVoto" type="button" class="casilla-cuadrada-ancha w-10 h-10 sm:w-20 sm:h-20 bg-white border-2 sm:border-3 border-black rounded-xl flex items-center justify-center cursor-pointer hover:bg-slate-50 transition-all focus:outline-none shadow-md relative group shrink-0 overflow-hidden" title="Haz clic para rayar tu voto por Miguel López">
-                    <span id="textoRayar" class="text-[6px] sm:text-[10px] font-black text-slate-800 uppercase leading-tight text-center group-hover:scale-105 transition-transform relative z-20 bg-white px-1">VOTA<br>AQUÍ</span>
-                    <svg id="svgTrazo" class="absolute inset-0 w-full h-full p-1 sm:p-2.5 pointer-events-none hidden z-30" viewBox="0 0 100 100">
-                      <path id="pathRayadoDiagonal" d="M 82 18 L 18 82" stroke="#dc2626" stroke-width="12" stroke-linecap="round" class="trazo-linea-roja" />
-                    </svg>
-                  </button>
-                </div>
-                
-                <div class="w-full pt-1.5 sm:pt-2 border-t-2 border-red-200 flex flex-col items-center">
-                  <div class="w-full aspect-square bg-slate-200 rounded-lg sm:rounded-xl overflow-hidden mb-1 border-2 border-tambo-red shadow-md max-w-[65px] sm:max-w-[125px]">
-                    <img src="assets/img/candidato-miguel-lopez.jpg" alt="Miguel López" class="w-full h-full object-cover" />
-                  </div>
-                  <h5 class="font-black text-[7.5px] sm:text-sm text-slate-900 leading-tight">MIGUEL LÓPEZ</h5>
-                </div>
-              </div>
-              
-              <!-- Lista 6 -->
-              <div class="border border-slate-300 sm:border-2 rounded-lg sm:rounded-xl p-1 sm:p-3 flex flex-col justify-between items-center text-center bg-slate-50/75">
-                <div class="w-full space-y-0.5 sm:space-y-1 pb-1.5 sm:pb-2 border-b border-slate-200">
-                  <span class="text-[6px] sm:text-[10px] font-bold text-slate-600 block uppercase leading-tight h-4 sm:h-8 flex items-center justify-center">Ñukanchik Minka</span>
-                  <span class="font-black text-[8px] sm:text-lg text-slate-900 block leading-tight py-0.5 sm:py-1 tracking-tighter">23-21-8</span>
-                  <div class="h-6 sm:h-14 flex items-center justify-center">
-                    <img src="assets/img/logo-nukanchik.jpg" alt="Minka" class="max-h-5 sm:max-h-12 max-w-full object-contain" />
-                  </div>
-                </div>
-                <div class="w-full py-1.5 sm:py-4 flex justify-center">
-                  <div class="w-7 h-7 sm:w-16 sm:h-16 bg-white border border-dashed sm:border-2 border-slate-300 rounded-lg flex items-center justify-center shadow-inner">
-                    <span class="text-[8px] sm:text-xs text-slate-400 font-bold">—</span>
-                  </div>
-                </div>
-                <div class="w-full pt-1.5 sm:pt-2 border-t border-slate-200 flex flex-col items-center">
-                  <div class="w-full aspect-square bg-slate-200 rounded-lg overflow-hidden mb-1 shadow-sm max-w-[55px] sm:max-w-[100px]">
-                    <img src="assets/img/candidato-anibal-urgilez.png" alt="Aníbal Urgilez" class="w-full h-full object-cover" />
-                  </div>
-                  <h5 class="font-bold text-[6px] sm:text-xs text-slate-900 leading-tight">ANÍBAL URGILEZ</h5>
-                </div>
+
+            <p>
+              Nos vamos de esta contienda con la frente en alto, las manos limpias y el corazón lleno de historias que no se borran. La política pasa, pero el cariño sembrado y la amistad construida con ustedes se quedan para toda la vida.
+            </p>
+
+            <p class="font-medium text-slate-900">
+              Gracias por dejarnos entrar en sus casas y en sus vidas. Seguimos aquí, caminando como siempre, como uno más de ustedes.
+            </p>
+          </div>
+
+          <!-- Firma personal -->
+          <div class="mt-10 pt-6 border-t border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-tambo-red to-tambo-green p-[2px] shadow-md shrink-0">
+              <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-display font-black text-tambo-red text-base">
+                17
               </div>
             </div>
-            
-            <div class="mt-3 sm:mt-8 pt-2.5 sm:pt-4 border-t-2 border-slate-300 flex justify-between items-center text-[8px] sm:text-xs font-bold text-slate-500 uppercase">
-              <span>IMP. CNE - 2026 - EL TAMBO (DOCUMENTO OFICIAL SIMULADO)</span>
-              <span class="text-tambo-red font-black">#ElTamboSomosTodos</span>
+            <div>
+              <p class="font-display font-black text-slate-900 text-base sm:text-lg leading-none">Con eterna gratitud, Luis Miguel López</p>
+              <p class="text-xs text-slate-500 font-semibold mt-1">Partido Socialista Ecuatoriano · Lista 17 · El Tambo</p>
             </div>
           </div>
-        </div>
-        
-        <div id="mensajeVotoConfirmado" class="mt-5 sm:mt-8 hidden transition-all duration-300">
-          <div class="inline-flex flex-col sm:flex-row items-center gap-3 bg-gradient-to-r from-amber-50 via-amber-100 to-yellow-50 text-amber-950 text-xs sm:text-base font-extrabold px-6 py-4 rounded-2xl border-2 border-amber-400 shadow-xl max-w-2xl mx-auto text-center sm:text-left">
-            <div class="w-10 h-10 rounded-full bg-amber-400/30 border border-amber-500 flex items-center justify-center text-amber-600 text-xl shrink-0 shadow-inner">
-              <i class="fa-solid fa-trophy"></i>
-            </div>
-            <div class="space-y-0.5">
-              <p class="font-display font-black text-amber-900 text-sm sm:text-lg">¡Gracias de corazón por tu intención de voto!</p>
-              <p class="text-[11px] sm:text-xs font-medium text-amber-800 leading-relaxed">
-                Tu respaldo nos fortalece. Ya sabes cómo marcar este <strong class="text-amber-950 font-bold">domingo 29 de noviembre</strong> por Miguel López (Lista 17). ¡Juntos vamos a transformar El Tambo! ⭐
-              </p>
-            </div>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- SECCIÓN 4: Novedades & Actualizaciones (Con enlaces a páginas secundarias) -->
-    <section id="novedades" class="py-14 sm:py-16 bg-slate-50 text-slate-900 relative overflow-hidden border-t border-slate-200 z-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-1 rounded-full shadow-sm">
-              <span class="w-2 h-2 rounded-full bg-tambo-red animate-pulse"></span>
-              <span class="text-[10px] font-black text-tambo-red uppercase tracking-widest">EN VIVO · Actualidad 2027</span>
-            </div>
-            <h2 class="text-2xl sm:text-4xl font-display font-black tracking-tight text-slate-900 uppercase">
-              Novedades & <span class="text-tambo-red">Actualizaciones</span>
-            </h2>
-          </div>
-          <div class="flex items-center gap-2 self-start md:self-end">
-            <button id="btnPrevNovedades" type="button" class="w-9 h-9 rounded-xl bg-white border border-slate-300 hover:border-tambo-red text-slate-800 flex items-center justify-center transition-all shadow-sm cursor-pointer">
-              <i class="fa-solid fa-chevron-left text-xs"></i>
-            </button>
-            <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-[11px] font-bold text-slate-700 flex items-center gap-1.5 shadow-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span><span id="currentIndexNovedades" class="text-tambo-red font-black">1</span> / <span id="totalIndexNovedades">6</span></span>
-            </div>
-            <button id="btnNextNovedades" type="button" class="w-9 h-9 rounded-xl bg-white border border-slate-300 hover:border-tambo-red text-slate-800 flex items-center justify-center transition-all shadow-sm cursor-pointer">
-              <i class="fa-solid fa-chevron-right text-xs"></i>
-            </button>
-          </div>
-        </div>
-        <div id="carruselNovedadesWrapper" class="overflow-x-auto no-scrollbar scroll-smooth cursor-grab active:cursor-grabbing pb-4">
-          <div id="carruselTrackNovedades" class="flex gap-3 sm:gap-6 w-max">
-            
-            <!-- Noticia 1 -->
-            <a href="novedad-cierre-campana.html" class="noticia-card w-[44vw] sm:w-[350px] shrink-0 h-[250px] sm:h-[320px] rounded-2xl border-2 border-slate-200 overflow-hidden relative flex flex-col justify-between p-3 sm:p-6 shadow-lg group transition-all duration-500 hover:border-tambo-red block text-left" style="background-image: url('assets/img/cierre-campana.png'); background-size: cover; background-position: center;" data-hover-img="assets/img/cierre-campana2.png" data-default-img="assets/img/cierre-campana.png">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-white/10"></div>
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider bg-tambo-red text-white px-2 sm:px-2.5 py-0.5 rounded-full shadow">Territorio</span>
-                <span class="text-[9px] sm:text-[10px] font-bold text-slate-900 bg-white/90 px-2 sm:px-2.5 py-0.5 rounded-md">El Tambo</span>
-              </div>
-              <div class="relative z-10 space-y-1 sm:space-y-2 mt-auto">
-                <h3 class="text-[11px] sm:text-xl font-display font-black text-white leading-snug drop-shadow">Gran Cierre de Campaña</h3>
-                <p class="text-[9px] sm:text-xs text-slate-200 line-clamp-2">¡Este sábado, que El Tambo se vista de rojo! Ven y disfruta de este gran evento.</p>
-                <div class="pt-2 border-t border-white/20 flex items-center justify-between">
-                  <span class="text-[9px] sm:text-[10px] font-bold text-emerald-300">Marea roja</span>
-                  <span class="text-[9px] sm:text-[11px] font-bold text-white group-hover:text-red-300 flex items-center gap-1">Ver evento <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Noticia 2 -->
-            <a href="novedad-caravana.html" class="noticia-card w-[44vw] sm:w-[350px] shrink-0 h-[250px] sm:h-[320px] rounded-2xl border-2 border-slate-200 overflow-hidden relative flex flex-col justify-between p-3 sm:p-6 shadow-lg group transition-all duration-500 hover:border-emerald-600 block text-left" style="background-image: url('assets/img/caravana2.jpg'); background-size: cover; background-position: center;" data-hover-img="assets/img/caravana1.jpg" data-default-img="assets/img/caravana2.jpg">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-white/10"></div>
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider bg-tambo-green text-white px-2 sm:px-2.5 py-0.5 rounded-full shadow">Recorrido</span>
-                <span class="text-[9px] sm:text-[10px] font-bold text-slate-900 bg-white/90 px-2 sm:px-2.5 py-0.5 rounded-md">El Tambo</span>
-              </div>
-              <div class="relative z-10 space-y-1 sm:space-y-2 mt-auto">
-                <h3 class="text-[11px] sm:text-xl font-display font-black text-white leading-snug drop-shadow">🚩 ¡Se siente el apoyo de nuestra gente! ❤️</h3>
-                <p class="text-[9px] sm:text-xs text-slate-200 line-clamp-2">Recorriendo las calles de nuestro cantón, hemos hallado respaldo por nuestro cantón</p>
-                <div class="pt-2 border-t border-white/20 flex items-center justify-between">
-                  <span class="text-[9px] sm:text-[10px] font-bold text-emerald-300">Unidos</span>
-                  <span class="text-[9px] sm:text-[11px] font-bold text-white group-hover:text-emerald-300 flex items-center gap-1">Ver reporte <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Noticia 3 -->
-            <a href="novedad-propuestas.html" class="noticia-card w-[44vw] sm:w-[350px] shrink-0 h-[250px] sm:h-[320px] rounded-2xl border-2 border-slate-200 overflow-hidden relative flex flex-col justify-between p-3 sm:p-6 shadow-lg group transition-all duration-500 hover:border-blue-600 block text-left" style="background-image: url('assets/img/propuestas.jpg'); background-size: cover; background-position: center;" data-hover-img="assets/img/propuestas1.jpg" data-default-img="assets/img/propuestas.jpg">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-white/10"></div>
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider bg-blue-600 text-white px-2 sm:px-2.5 py-0.5 rounded-full shadow">Identidad</span>
-                <span class="text-[9px] sm:text-[10px] font-bold text-slate-900 bg-white/90 px-2 sm:px-2.5 py-0.5 rounded-md">Planificación</span>
-              </div>
-              <div class="relative z-10 space-y-1 sm:space-y-2 mt-auto">
-                <h3 class="text-[11px] sm:text-xl font-display font-black text-white leading-snug drop-shadow">Nuestras Propuestas</h3>
-                <p class="text-[9px] sm:text-xs text-slate-200 line-clamp-2">Ven y conoce las ropuestas únicas del partido social ecuatoriano del futuro alcalde Miguel López.</p>
-                <div class="pt-2 border-t border-white/20 flex items-center justify-between">
-                  <span class="text-[9px] sm:text-[10px] font-bold text-blue-300">Gestión Abierta</span>
-                  <span class="text-[9px] sm:text-[11px] font-bold text-white group-hover:text-blue-300 flex items-center gap-1">Ver propuestas<i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Noticia 4 -->
-            <a href="novedad-construyamos-futuro.html" class="noticia-card w-[44vw] sm:w-[350px] shrink-0 h-[250px] sm:h-[320px] rounded-2xl border-2 border-slate-200 overflow-hidden relative flex flex-col justify-between p-3 sm:p-6 shadow-lg group transition-all duration-500 hover:border-tambo-red block text-left" style="background-image: url('assets/img/novedad1.jpg'); background-size: cover; background-position: center;" data-hover-img="assets/img/novedad1.2.jpg" data-default-img="assets/img/novedad1.jpg">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-white/10"></div>
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider bg-tambo-red text-white px-2 sm:px-2.5 py-0.5 rounded-full shadow">Territorio</span>
-                <span class="text-[9px] sm:text-[10px] font-bold text-slate-900 bg-white/90 px-2 sm:px-2.5 py-0.5 rounded-md">El Tambo</span>
-              </div>
-              <div class="relative z-10 space-y-1 sm:space-y-2 mt-auto">
-                <h3 class="text-[11px] sm:text-xl font-display font-black text-white leading-snug drop-shadow">Construyamos Futuro</h3>
-                <p class="text-[9px] sm:text-xs text-slate-200 line-clamp-2">Hoy es momento de unir fuerzas, escuchar a nuestra gente y trabajar por nuestra tierra.</p>
-                <div class="pt-2 border-t border-white/20 flex items-center justify-between">
-                  <span class="text-[9px] sm:text-[10px] font-bold text-emerald-300">El Tambo Somos Todos</span>
-                  <span class="text-[9px] sm:text-[11px] font-bold text-white group-hover:text-red-300 flex items-center gap-1">Ver video <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-                </div>
-              </div>
-            </a>
-
-            
-            <!-- Noticia 5 -->
-            <a href="novedad-campana-marcha.html" class="noticia-card w-[44vw] sm:w-[350px] shrink-0 h-[250px] sm:h-[320px] rounded-2xl border-2 border-slate-200 overflow-hidden relative flex flex-col justify-between p-3 sm:p-6 shadow-lg group transition-all duration-500 hover:border-amber-500 block text-left" style="background-image: url('assets/img/novedad3.jpg'); background-size: cover; background-position: center;" data-hover-img="assets/img/novedad3.2.jpg" data-default-img="assets/img/novedad3.jpg">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-white/10"></div>
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider bg-amber-600 text-white px-2 sm:px-2.5 py-0.5 rounded-full shadow">En Vivo</span>
-                <span class="text-[9px] sm:text-[10px] font-bold text-slate-900 bg-white/90 px-2 sm:px-2.5 py-0.5 rounded-md">Planificación</span>
-              </div>
-              <div class="relative z-10 space-y-1 sm:space-y-2 mt-auto">
-                <h3 class="text-[11px] sm:text-xl font-display font-black text-white leading-snug drop-shadow">Campaña en marcha</h3>
-                <p class="text-[9px] sm:text-xs text-slate-200 line-clamp-2">Poniendo a punto los detalles para salir a las calles junto a ustedes.</p>
-                <div class="pt-2 border-t border-white/20 flex items-center justify-between">
-                  <span class="text-[9px] sm:text-[10px] font-bold text-amber-300">En Desarrollo</span>
-                  <span class="text-[9px] sm:text-[11px] font-bold text-white group-hover:text-amber-300 flex items-center gap-1">Ver directo <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Noticia 6 -->
-            <a href="novedad-vestimos-rojo.html" class="noticia-card w-[44vw] sm:w-[350px] shrink-0 h-[250px] sm:h-[320px] rounded-2xl border-2 border-slate-200 overflow-hidden relative flex flex-col justify-between p-3 sm:p-6 shadow-lg group transition-all duration-500 hover:border-purple-600 block text-left" style="background-image: url('assets/img/novedad5.jpg'); background-size: cover; background-position: center;" data-hover-img="assets/img/novedad5.2.jpg" data-default-img="assets/img/novedad5.jpg">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-white/10"></div>
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-wider bg-purple-600 text-white px-2 sm:px-2.5 py-0.5 rounded-full shadow">Identidad</span>
-                <span class="text-[9px] sm:text-[10px] font-bold text-slate-900 bg-white/90 px-2 sm:px-2.5 py-0.5 rounded-md">Unidad</span>
-              </div>
-              <div class="relative z-10 space-y-1 sm:space-y-2 mt-auto">
-                <h3 class="text-[11px] sm:text-xl font-display font-black text-white leading-snug drop-shadow">El Tambo empieza a vestirse de Rojo 17 🚩</h3>
-                <p class="text-[9px] sm:text-xs text-slate-200 line-clamp-2">Las primeras pancartas ya están llegando a los hogares de nuestro cantón.</p>
-                <div class="pt-2 border-t border-white/20 flex items-center justify-between">
-                  <span class="text-[9px] sm:text-[10px] font-bold text-purple-300">Identidad 17</span>
-                  <span class="text-[9px] sm:text-[11px] font-bold text-white group-hover:text-purple-300 flex items-center gap-1">Ver reporte <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-                </div>
-              </div>
-            </a>
-
-            
-            
-          </div>
-        </div>
+    <!-- ==========================================
+         SECCIÓN 2: GALERÍA · CÚMULO DE EXPERIENCIAS
+         ========================================== -->
+    <section id="experiencias" class="py-14 sm:py-20 relative overflow-hidden border-t border-b border-slate-200 bg-cover bg-center z-20" style="background-image: url('assets/img/fondo-galeria.png');">
+      <div class="max-w-7xl mx-auto px-4 mb-8 sm:mb-12 text-center space-y-2 relative z-10">
+        <span class="text-[10px] sm:text-xs font-bold tracking-widest text-white uppercase bg-tambo-red/95 px-3.5 py-1 rounded-full border border-red-400 shadow">Álbum de Familia</span>
+        <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-white tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          Los momentos que nos hicieron familia
+        </h2>
+        <p class="text-xs sm:text-base text-slate-100 max-w-2xl mx-auto font-medium drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+          Puertas abiertas, charlas sinceras y caminos recorridos juntos en cada rincón de El Tambo.
+        </p>
       </div>
-    </section>
 
-    <!-- SECCIÓN 5: Galería en Movimiento -->
-    <section id="galeria" class="py-14 sm:py-18 relative overflow-hidden border-t border-b border-slate-200 bg-cover bg-center z-20" style="background-image: url('assets/img/fondo-galeria.png');">
-      <div class="max-w-7xl mx-auto px-4 mb-8 sm:mb-10 text-center space-y-1.5 relative z-10">
-        <span class="text-[10px] sm:text-xs font-bold tracking-widest text-white uppercase bg-tambo-red/90 px-3 py-1 rounded-full border border-red-400 shadow">Galería en Acción</span>
-        <h2 class="text-xl sm:text-4xl font-display font-extrabold text-white tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Miguel López con el Pueblo de El Tambo</h2>
-      </div>
       <div class="space-y-4 relative z-10">
-        <div class="absolute inset-y-0 left-0 w-8 sm:w-28 bg-gradient-to-r from-white/40 to-transparent z-10 pointer-events-none"></div>
-        <div class="absolute inset-y-0 right-0 w-8 sm:w-28 bg-gradient-to-l from-white/40 to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 left-0 w-8 sm:w-28 bg-gradient-to-r from-slate-950/35 to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 w-8 sm:w-28 bg-gradient-to-l from-slate-950/35 to-transparent z-10 pointer-events-none"></div>
         
-        <!-- Fila 1 -->
+        <!-- Fila 1 (Loop continuo sin corte ni pausa) -->
         <div class="flex overflow-hidden py-1">
-          <div class="marquee-track-left flex gap-4 shrink-0 items-center">
-            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria1.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Asamblea comunitaria</span></div>
+          <div class="galeria-loop-left flex gap-4 shrink-0 items-center">
+            <!-- Set A -->
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria1.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-40 sm:w-52 h-42 sm:h-52 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria2.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Emprendedores</span></div>
+            <div class="w-40 sm:w-52 h-40 sm:h-52 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria2.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-48 sm:w-60 h-38 sm:h-48 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria3.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Diálogo con jóvenes</span></div>
+            <div class="w-48 sm:w-60 h-38 sm:h-48 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria3.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-52 sm:w-72 h-34 sm:h-40 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria4.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Sectores productivos</span></div>
+            <div class="w-52 sm:w-72 h-36 sm:h-42 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria4.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-38 sm:w-48 h-44 sm:h-56 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria5.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Cercanía ciudadana</span></div>
+            <div class="w-40 sm:w-48 h-44 sm:h-56 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria5.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria6.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Compromiso firme</span></div>
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria6.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Set B (Duplicado idéntico para empalme invisible) -->
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria1.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
+            </div>
+            <div class="w-40 sm:w-52 h-40 sm:h-52 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria2.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
+            </div>
+            <div class="w-48 sm:w-60 h-38 sm:h-48 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria3.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
+            </div>
+            <div class="w-52 sm:w-72 h-36 sm:h-42 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria4.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
+            </div>
+            <div class="w-40 sm:w-48 h-44 sm:h-56 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria5.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
+            </div>
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria6.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
           </div>
         </div>
-        <!-- Fila 2 -->
+
+        <!-- Fila 2 (Loop continuo sin corte ni pausa) -->
         <div class="flex overflow-hidden py-1">
-          <div class="marquee-track-right flex gap-4 shrink-0 items-center">
-            <div class="w-40 sm:w-52 h-42 sm:h-52 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria7.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Compromiso cantonal</span></div>
+          <div class="galeria-loop-right flex gap-4 shrink-0 items-center">
+            <!-- Set A -->
+            <div class="w-40 sm:w-52 h-40 sm:h-52 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria7.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria8.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Barrios unidos</span></div>
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria8.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-52 sm:w-72 h-34 sm:h-40 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria9.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Trabajo honesto</span></div>
+            <div class="w-52 sm:w-72 h-36 sm:h-42 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria9.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-38 sm:w-48 h-44 sm:h-56 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria10.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Junto al agricultor</span></div>
+            <div class="w-40 sm:w-48 h-44 sm:h-56 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria10.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-48 sm:w-60 h-38 sm:h-48 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria11.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">Soluciones reales</span></div>
+            <div class="w-48 sm:w-60 h-38 sm:h-48 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria11.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/40 relative bg-white">
-              <img src="assets/img/galeria12.jpg" alt="El Tambo" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3"><span class="text-white text-[10px] sm:text-xs font-semibold">El Tambo 2027</span></div>
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria12.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- SECCIÓN 6: Propuestas de Gestión de Gobierno -->
-    <section id="propuestas" class="sec-proposals py-16 sm:py-24 px-2 sm:px-6 max-w-7xl mx-auto overflow-hidden relative z-20">
-      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-3 px-2">
-        <span class="text-[10px] sm:text-xs font-bold tracking-widest text-tambo-green uppercase bg-green-50 px-3.5 py-1.5 rounded-full border border-green-200">Plan de Gobierno Técnico</span>
-        <h2 class="text-2xl sm:text-5xl font-display font-black text-slate-900 tracking-tight">Propuesta de Gestión de Gobierno</h2>
-        <p class="text-xs sm:text-base text-slate-600 font-medium">Te invitamos a revisar las propuestas detalladas de nuestra gestión para transformar El Tambo.</p>
-      </div>
-      <div id="coverflowStage" class="coverflow-stage relative w-full max-w-6xl mx-auto h-[430px] sm:h-[520px] flex items-center justify-center select-none">
-        <button id="prevCoverflow" type="button" aria-label="Propuesta anterior" class="absolute left-2 sm:left-8 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-slate-900 shadow-2xl border border-slate-200 flex items-center justify-center hover:bg-tambo-red hover:text-white hover:border-tambo-red hover:scale-110 transition-all cursor-pointer">
-          <i class="fa-solid fa-chevron-left text-sm sm:text-base"></i>
-        </button>
-        <button id="nextCoverflow" type="button" aria-label="Siguiente propuesta" class="absolute right-2 sm:right-8 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-slate-900 shadow-2xl border border-slate-200 flex items-center justify-center hover:bg-tambo-red hover:text-white hover:border-tambo-red hover:scale-110 transition-all cursor-pointer">
-          <i class="fa-solid fa-chevron-right text-sm sm:text-base"></i>
-        </button>
-        <div class="coverflow-viewport relative w-full h-full flex items-center justify-center">
-          
-          <!-- Ficha 1 -->
-          <a href="propuesta-salud.html" class="coverflow-card group" data-index="0" style="background-image: url('assets/img/propuesta1.png');">
-            <div class="coverflow-overlay"></div>
-            <div class="relative z-10 flex items-center justify-between bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md max-w-[190px]">
-              <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0"><i class="fa-solid fa-droplet"></i></div>
-                <div class="leading-none text-left">
-                  <span class="text-[11px] font-extrabold text-slate-900 block">Pilar 01</span>
-                  <span class="text-[9px] font-semibold text-slate-500 block">Salud y Agua</span>
-                </div>
-              </div>
+            <!-- Set B (Duplicado idéntico para empalme invisible) -->
+            <div class="w-40 sm:w-52 h-40 sm:h-52 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria7.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="relative z-10 space-y-2.5 mt-auto text-left">
-              <h3 class="text-lg sm:text-2xl font-display font-black text-white leading-tight drop-shadow">El Tambo Crece Sano</h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 line-clamp-3 leading-relaxed">Agua 100% segura, Plan Maestro de Alcantarillado para salvar el río Cushcurrún y combate frontal a la desnutrición infantil.</p>
-              <div class="pt-2 border-t border-white/25 flex items-center justify-between">
-                <span class="text-[10px] sm:text-xs font-bold text-blue-300">Ver Detalles</span>
-                <span class="text-[10px] sm:text-xs font-extrabold text-white flex items-center gap-1 group-hover:translate-x-1 transition-transform">Explorar <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-              </div>
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria8.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-          </a>
-          <!-- Ficha 2 -->
-          <a href="propuesta-vialidad.html" class="coverflow-card group" data-index="1" style="background-image: url('assets/img/propuesta2.png');">
-            <div class="coverflow-overlay"></div>
-            <div class="relative z-10 flex items-center justify-between bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md max-w-[190px]">
-              <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0"><i class="fa-solid fa-road"></i></div>
-                <div class="leading-none text-left">
-                  <span class="text-[11px] font-extrabold text-slate-900 block">Pilar 02</span>
-                  <span class="text-[9px] font-semibold text-slate-500 block">Conectividad</span>
-                </div>
-              </div>
+            <div class="w-52 sm:w-72 h-36 sm:h-42 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria9.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="relative z-10 space-y-2.5 mt-auto text-left">
-              <h3 class="text-lg sm:text-2xl font-display font-black text-white leading-tight drop-shadow">Vialidad y Conectividad</h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 line-clamp-3 leading-relaxed">Recuperación del 86% de vías de lastre, asfaltado de accesos comunitarios y Plan de Movilidad con semaforización moderna.</p>
-              <div class="pt-2 border-t border-white/25 flex items-center justify-between">
-                <span class="text-[10px] sm:text-xs font-bold text-amber-300">Ver Detalles</span>
-                <span class="text-[10px] sm:text-xs font-extrabold text-white flex items-center gap-1 group-hover:translate-x-1 transition-transform">Explorar <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-              </div>
+            <div class="w-40 sm:w-48 h-44 sm:h-56 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria10.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-          </a>
-          <!-- Ficha 3 -->
-          <a href="propuesta-emprendimiento.html" class="coverflow-card group" data-index="2" style="background-image: url('assets/img/propuesta3.png');">
-            <div class="coverflow-overlay"></div>
-            <div class="relative z-10 flex items-center justify-between bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md max-w-[190px]">
-              <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0"><i class="fa-solid fa-seedling"></i></div>
-                <div class="leading-none text-left">
-                  <span class="text-[11px] font-extrabold text-slate-900 block">Pilar 03</span>
-                  <span class="text-[9px] font-semibold text-slate-500 block">Economía</span>
-                </div>
-              </div>
+            <div class="w-48 sm:w-60 h-38 sm:h-48 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria11.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
-            <div class="relative z-10 space-y-2.5 mt-auto text-left">
-              <h3 class="text-lg sm:text-2xl font-display font-black text-white leading-tight drop-shadow">Emprendimiento Joven</h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 line-clamp-3 leading-relaxed">Centro Municipal del Emprendimiento, asistencia financiera, transformación agroproductiva y ferias cantonales permanentes.</p>
-              <div class="pt-2 border-t border-white/25 flex items-center justify-between">
-                <span class="text-[10px] sm:text-xs font-bold text-emerald-300">Ver Detalles</span>
-                <span class="text-[10px] sm:text-xs font-extrabold text-white flex items-center gap-1 group-hover:translate-x-1 transition-transform">Explorar <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-              </div>
-            </div>
-          </a>
-          <!-- Ficha 4 -->
-          <a href="propuesta-seguridad.html" class="coverflow-card group" data-index="3" style="background-image: url('assets/img/propuesta4.png');">
-            <div class="coverflow-overlay"></div>
-            <div class="relative z-10 flex items-center justify-between bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md max-w-[190px]">
-              <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
-                <div class="leading-none text-left">
-                  <span class="text-[11px] font-extrabold text-slate-900 block">Pilar 04</span>
-                  <span class="text-[9px] font-semibold text-slate-500 block">Paz y Deporte</span>
-                </div>
-              </div>
-            </div>
-            <div class="relative z-10 space-y-2.5 mt-auto text-left">
-              <h3 class="text-lg sm:text-2xl font-display font-black text-white leading-tight drop-shadow">Seguridad y Deporte</h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 line-clamp-3 leading-relaxed">Sistema cantonal de videovigilancia, brigadas barriales, nuevo estadio básico con pista atlética y escuelas deportivas.</p>
-              <div class="pt-2 border-t border-white/25 flex items-center justify-between">
-                <span class="text-[10px] sm:text-xs font-bold text-purple-300">Ver Detalles</span>
-                <span class="text-[10px] sm:text-xs font-extrabold text-white flex items-center gap-1 group-hover:translate-x-1 transition-transform">Explorar <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-              </div>
-            </div>
-          </a>
-          <!-- Ficha 5 -->
-          <a href="propuesta-transparencia.html" class="coverflow-card group" data-index="4" style="background-image: url('assets/img/propuesta5.png');">
-            <div class="coverflow-overlay"></div>
-            <div class="relative z-10 flex items-center justify-between bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md max-w-[190px]">
-              <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-full bg-tambo-red text-white flex items-center justify-center text-[10px] font-bold shrink-0"><i class="fa-solid fa-laptop-code"></i></div>
-                <div class="leading-none text-left">
-                  <span class="text-[11px] font-extrabold text-slate-900 block">Pilar 05</span>
-                  <span class="text-[9px] font-semibold text-slate-500 block">Transparencia</span>
-                </div>
-              </div>
-            </div>
-            <div class="relative z-10 space-y-2.5 mt-auto text-left">
-              <h3 class="text-lg sm:text-2xl font-display font-black text-white leading-tight drop-shadow">Presupuesto y Gobierno Digital</h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 line-clamp-3 leading-relaxed">Duplicamos el presupuesto participativo a $240,000 anuales y creamos la Ventanilla Única Digital Municipal abierta 24/7.</p>
-              <div class="pt-2 border-t border-white/25 flex items-center justify-between">
-                <span class="text-[10px] sm:text-xs font-bold text-red-300">Ver Detalles</span>
-                <span class="text-[10px] sm:text-xs font-extrabold text-white flex items-center gap-1 group-hover:translate-x-1 transition-transform">Explorar <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div id="coverflowDots" class="flex items-center justify-center gap-2 mt-4"></div>
-    </section>
-
-    <!-- SECCIÓN 7: Inversores, Maquinaria y Materiales -->
-    <section id="recursos" class="sec-resources py-14 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto overflow-hidden relative z-20">
-      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-        <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-1 rounded-full shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-tambo-red animate-pulse"></span>
-          <span class="text-[10px] sm:text-xs font-black text-tambo-red uppercase tracking-widest">Sustento Operativo 2027</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-display font-black text-slate-900 tracking-tight">
-          Inversores, Maquinaria y Materiales
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600 font-medium">
-          Pilares clave de ejecución financiera, mantenimiento vial propio y contratación local para transformar El Tambo. Haz clic en cada ficha para desplegar el detalle completo.
-        </p>
-      </div>
-      <div class="flex flex-col gap-4 sm:gap-5">
-        
-        <!-- Ficha 1 -->
-        <div class="recurso-acordeon-container rounded-2xl shadow-lg border-[2.5px] border-tambo-red bg-white overflow-hidden transition-all duration-300">
-          <button type="button" class="recurso-trigger w-full p-3.5 sm:p-5 text-left bg-cover bg-center relative flex flex-row items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none group" style="background-image: url('assets/img/portada_apalancamiento.png');" data-target="recurso-content-1">
-            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/90 to-slate-950/50 pointer-events-none"></div>
-            <div class="relative z-10 w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden border-2 border-red-500 shadow-lg shrink-0 relative bg-slate-900">
-              <img src="assets/img/apalancamiento.png" alt="Apalancamiento BDE y Sostenibilidad Fiscal" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-              <div class="absolute top-1 left-1 bg-tambo-red text-white text-[8px] font-black px-1.5 py-0.2 rounded shadow uppercase">01</div>
-            </div>
-            <div class="relative z-10 flex-1 space-y-1.5 text-left">
-              <span class="inline-block text-[9px] font-extrabold text-red-300 uppercase tracking-wider bg-red-500/20 px-2 py-0.5 rounded">Ejecución Financiera y Fiscal</span>
-              <h3 class="font-display font-black text-white text-base sm:text-xl tracking-tight leading-snug group-hover:text-red-400 transition-colors">
-                Apalancamiento BDE y Sostenibilidad Fiscal
-              </h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 leading-tight line-clamp-2">
-                40% de inversión cantonal, 30% en contrapartes BDE y digitalización catastral sin subir impuestos a familias vulnerables.
-              </p>
-              <div class="pt-1 flex items-center justify-between text-[10px] sm:text-xs font-extrabold text-red-400 group-hover:text-red-300 transition-colors">
-                <span class="flex items-center gap-1"><span>Desplegar ejecución financiera y fiscal</span> <i class="fa-solid fa-chevron-down text-[9px] recurso-arrow transition-transform duration-300"></i></span>
-              </div>
-            </div>
-          </button>
-          
-          <div id="recurso-content-1" class="recurso-content hidden bg-slate-50 p-5 sm:p-6 border-t border-slate-200 space-y-4 text-slate-700 text-xs sm:text-sm">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
-                <h4 class="font-display font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie text-tambo-red"></i> Ejecución Financiera</h4>
-                <p>Aplicación rigurosa de la ordenanza municipal: <strong>40% a inversión cantonal</strong> y <strong>30% a contrapartes de convenios</strong>, apalancando recursos frescos con el Banco de Desarrollo del Ecuador (BDE) y fondos no reembolsables de cooperación internacional.</p>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
-                <h4 class="font-display font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-shield-halved text-tambo-green"></i> Sostenibilidad Fiscal</h4>
-                <p>Digitalización catastral y Ventanilla Única para ampliar la recaudación tributaria propia sin incrementar impuestos a las familias vulnerables, garantizando liquidez para el mantenimiento de obras.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Ficha 2 -->
-        <div class="recurso-acordeon-container rounded-2xl shadow-lg border-[2.5px] border-tambo-red bg-white overflow-hidden transition-all duration-300">
-          <button type="button" class="recurso-trigger w-full p-3.5 sm:p-5 text-left bg-cover bg-center relative flex flex-row items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none group" style="background-image: url('assets/img/portada_caminero.png');" data-target="recurso-content-2">
-            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/90 to-slate-950/50 pointer-events-none"></div>
-            <div class="relative z-10 w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden border-2 border-red-500 shadow-lg shrink-0 relative bg-slate-900">
-              <img src="assets/img/caminero.png" alt="Equipo Caminero Propio y Eficiencia Vial" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-              <div class="absolute top-1 left-1 bg-tambo-red text-white text-[8px] font-black px-1.5 py-0.2 rounded shadow uppercase">02</div>
-            </div>
-            <div class="relative z-10 flex-1 space-y-1.5 text-left">
-              <span class="inline-block text-[9px] font-extrabold text-red-300 uppercase tracking-wider bg-red-500/20 px-2 py-0.5 rounded">Ejecución Técnica y Costos</span>
-              <h3 class="font-display font-black text-white text-base sm:text-xl tracking-tight leading-snug group-hover:text-red-400 transition-colors">
-                Equipo Caminero Propio y Eficiencia Vial
-              </h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 leading-tight line-clamp-2">
-                Lastrado continuo en las 13 comunidades junto a la Prefectura, eliminando alquileres a terceros y reduciendo costos por km.
-              </p>
-              <div class="pt-1 flex items-center justify-between text-[10px] sm:text-xs font-extrabold text-red-400 group-hover:text-red-300 transition-colors">
-                <span class="flex items-center gap-1"><span>Desplegar ejecución técnica y ahorro</span> <i class="fa-solid fa-chevron-down text-[9px] recurso-arrow transition-transform duration-300"></i></span>
-              </div>
-            </div>
-          </button>
-          
-          <div id="recurso-content-2" class="recurso-content hidden bg-slate-50 p-5 sm:p-6 border-t border-slate-200 space-y-4 text-slate-700 text-xs sm:text-sm">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
-                <h4 class="font-display font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-tractor text-amber-600"></i> Ejecución Técnica</h4>
-                <p>Operación directa de un equipo caminero municipal dedicado al lastrado continuo, limpieza de cunetas y apertura vial en las 13 comunidades, articulando convenios de concurrencia con la Prefectura del Cañar.</p>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
-                <h4 class="font-display font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-coins text-tambo-green"></i> Optimización de Costos</h4>
-                <p>Reducción del costo por kilómetro rehabilitado al eliminar alquileres a terceros y eficientando el uso de combustible y mantenimiento preventivo mediante talleres municipales optimizados.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Ficha 3 -->
-        <div class="recurso-acordeon-container rounded-2xl shadow-lg border-[2.5px] border-tambo-red bg-white overflow-hidden transition-all duration-300">
-          <button type="button" class="recurso-trigger w-full p-3.5 sm:p-5 text-left bg-cover bg-center relative flex flex-row items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none group" style="background-image: url('assets/img/portada_circular.png');" data-target="recurso-content-3">
-            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/90 to-slate-950/50 pointer-events-none"></div>
-            <div class="relative z-10 w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden border-2 border-red-500 shadow-lg shrink-0 relative bg-slate-900">
-              <img src="assets/img/circular.png" alt="Contratación Local y Economía Circular" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-              <div class="absolute top-1 left-1 bg-tambo-red text-white text-[8px] font-black px-1.5 py-0.2 rounded shadow uppercase">03</div>
-            </div>
-            <div class="relative z-10 flex-1 space-y-1.5 text-left">
-              <span class="inline-block text-[9px] font-extrabold text-red-300 uppercase tracking-wider bg-red-500/20 px-2 py-0.5 rounded">Cláusulas Locales y Circulante</span>
-              <h3 class="font-display font-black text-white text-base sm:text-xl tracking-tight leading-snug group-hover:text-red-400 transition-colors">
-                Contratación Local y Economía Circular
-              </h3>
-              <p class="text-[11px] sm:text-xs text-slate-200 leading-tight line-clamp-2">
-                Prioridad a mano de obra, técnicos y materiales locales para retener el circulante y reducir el desempleo en un 40%.
-              </p>
-              <div class="pt-1 flex items-center justify-between text-[10px] sm:text-xs font-extrabold text-red-400 group-hover:text-red-300 transition-colors">
-                <span class="flex items-center gap-1"><span>Desplegar contratación e impacto local</span> <i class="fa-solid fa-chevron-down text-[9px] recurso-arrow transition-transform duration-300"></i></span>
-              </div>
-            </div>
-          </button>
-          
-          <div id="recurso-content-3" class="recurso-content hidden bg-slate-50 p-5 sm:p-6 border-t border-slate-200 space-y-4 text-slate-700 text-xs sm:text-sm">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
-                <h4 class="font-display font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-users-gear text-blue-600"></i> Ejecución Técnica</h4>
-                <p>Inclusión de cláusulas en pliegos contractuales y compras públicas cantonales para priorizar mano de obra, maestros de obra, ingenieros y proveedores locales de materiales de construcción.</p>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
-                <h4 class="font-display font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-wallet text-tambo-green"></i> Impacto Financiero Circular</h4>
-                <p>Retención del circulante económico dentro de El Tambo (evitando la fuga de capitales hacia contratistas externos), dinamizando el comercio minorista y reduciendo el desempleo juvenil y adulto en un 40%.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 8: Roadmap Acordeón -->
-    <section id="roadmap" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto relative z-20">
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-        <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-1 rounded-full shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-tambo-red animate-pulse"></span>
-          <span class="text-[10px] sm:text-xs font-black text-tambo-red uppercase tracking-widest">Cronograma de Mandato 2027-2031</span>
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-display font-black text-slate-900 tracking-tight">
-          Roadmap
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 font-medium">
-          Haz clic en cualquier número para desplegar su fase correspondiente.
-        </p>
-      </div>
-      <div class="relative pl-6 sm:pl-10">
-        <div class="absolute left-[23px] sm:left-[31px] top-6 bottom-6 w-1 bg-gradient-to-b from-tambo-red via-emerald-500 to-slate-900 animate-pulse opacity-90 shadow-[0_0_12px_rgba(220,38,38,0.7)]"></div>
-        <div class="space-y-6 sm:space-y-8">
-          <!-- Hito 1 -->
-          <div class="roadmap-item relative flex flex-col items-start gap-3 group">
-            <button type="button" class="roadmap-trigger flex items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none w-full text-left" data-target="roadmap-content-1">
-              <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-tambo-red text-white font-display font-black text-base sm:text-xl flex items-center justify-center shadow-xl border-4 border-white shrink-0 relative z-10 group-hover:scale-110 transition-transform">1</div>
-              <div class="flex-1 bg-white px-5 py-3 rounded-2xl shadow-md border border-slate-200/80 flex items-center justify-between">
-                <div>
-                  <span class="text-[9px] font-extrabold text-tambo-red uppercase tracking-widest block">Mes 1 al 3</span>
-                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Diagnóstico Territorial y Cabildo Abierto</h3>
-                </div>
-                <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300 roadmap-arrow"></i>
-              </div>
-            </button>
-            <div id="roadmap-content-1" class="roadmap-content hidden w-full pl-14 sm:pl-20 transition-all duration-300">
-              <div class="bg-white p-5 rounded-2xl shadow-lg border-2 border-tambo-red/20 text-slate-700 space-y-2">
-                <span class="text-[10px] font-extrabold text-tambo-red uppercase tracking-widest block">Fase Inicial</span>
-                <p class="text-xs sm:text-sm leading-relaxed">Asambleas participativas en barrios urbanos y las 13 comunidades para catastrar prioridades urgentes en agua potable, vialidad y riego.</p>
-              </div>
-            </div>
-          </div>
-          <!-- Hito 2 -->
-          <div class="roadmap-item relative flex flex-col items-start gap-3 group">
-            <button type="button" class="roadmap-trigger flex items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none w-full text-left" data-target="roadmap-content-2">
-              <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-tambo-green text-white font-display font-black text-base sm:text-xl flex items-center justify-center shadow-xl border-4 border-white shrink-0 relative z-10 group-hover:scale-110 transition-transform">2</div>
-              <div class="flex-1 bg-white px-5 py-3 rounded-2xl shadow-md border border-slate-200/80 flex items-center justify-between">
-                <div>
-                  <span class="text-[9px] font-extrabold text-tambo-green uppercase tracking-widest block">Mes 4 al 6</span>
-                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Gestión de Fondos y Alianzas BDE</h3>
-                </div>
-                <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300 roadmap-arrow"></i>
-              </div>
-            </button>
-            <div id="roadmap-content-2" class="roadmap-content hidden w-full pl-14 sm:pl-20 transition-all duration-300">
-              <div class="bg-white p-5 rounded-2xl shadow-lg border-2 border-tambo-green/20 text-slate-700 space-y-2">
-                <span class="text-[10px] font-extrabold text-tambo-green uppercase tracking-widest block">Fase Financiera</span>
-                <p class="text-xs sm:text-sm leading-relaxed">Estructuración de presupuestos participativos, asignación de líneas de crédito preferenciales y optimización de recursos fiscales propios.</p>
-              </div>
-            </div>
-          </div>
-          <!-- Hito 3 -->
-          <div class="roadmap-item relative flex flex-col items-start gap-3 group">
-            <button type="button" class="roadmap-trigger flex items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none w-full text-left" data-target="roadmap-content-3">
-              <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-amber-600 text-white font-display font-black text-base sm:text-xl flex items-center justify-center shadow-xl border-4 border-white shrink-0 relative z-10 group-hover:scale-110 transition-transform">3</div>
-              <div class="flex-1 bg-white px-5 py-3 rounded-2xl shadow-md border border-slate-200/80 flex items-center justify-between">
-                <div>
-                  <span class="text-[9px] font-extrabold text-amber-600 uppercase tracking-widest block">Año 1 al 2</span>
-                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Despliegue de Maquinaria y Obra Pública</h3>
-                </div>
-                <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300 roadmap-arrow"></i>
-              </div>
-            </button>
-            <div id="roadmap-content-3" class="roadmap-content hidden w-full pl-14 sm:pl-20 transition-all duration-300">
-              <div class="bg-white p-5 rounded-2xl shadow-lg border-2 border-amber-500/20 text-slate-700 space-y-2">
-                <span class="text-[10px] font-extrabold text-amber-600 uppercase tracking-widest block">Fase Operativa</span>
-                <p class="text-xs sm:text-sm leading-relaxed">Puesta en marcha del equipo caminero propio para el lastrado vial continuo y arranque de la renovación de redes sanitarias en el centro.</p>
-              </div>
-            </div>
-          </div>
-          <!-- Hito 4 -->
-          <div class="roadmap-item relative flex flex-col items-start gap-3 group">
-            <button type="button" class="roadmap-trigger flex items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none w-full text-left" data-target="roadmap-content-4">
-              <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-purple-600 text-white font-display font-black text-base sm:text-xl flex items-center justify-center shadow-xl border-4 border-white shrink-0 relative z-10 group-hover:scale-110 transition-transform">4</div>
-              <div class="flex-1 bg-white px-5 py-3 rounded-2xl shadow-md border border-slate-200/80 flex items-center justify-between">
-                <div>
-                  <span class="text-[9px] font-extrabold text-purple-600 uppercase tracking-widest block">Año 2 al 3</span>
-                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Impulso Productivo y Turístico</h3>
-                </div>
-                <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300 roadmap-arrow"></i>
-              </div>
-            </button>
-            <div id="roadmap-content-4" class="roadmap-content hidden w-full pl-14 sm:pl-20 transition-all duration-300">
-              <div class="bg-white p-5 rounded-2xl shadow-lg border-2 border-purple-500/20 text-slate-700 space-y-2">
-                <span class="text-[10px] font-extrabold text-purple-600 uppercase tracking-widest block">Fase Social</span>
-                <p class="text-xs sm:text-sm leading-relaxed">Activación del circuito turístico Coyoctor-Estación del Tren, ferias agroecológicas directas y entrega de capital semilla para jóvenes emprendedores.</p>
-              </div>
-            </div>
-          </div>
-          <!-- Hito 5 -->
-          <div class="roadmap-item relative flex flex-col items-start gap-3 group">
-            <button type="button" class="roadmap-trigger flex items-center gap-4 sm:gap-6 cursor-pointer focus:outline-none w-full text-left" data-target="roadmap-content-5">
-              <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-slate-900 text-white font-display font-black text-base sm:text-xl flex items-center justify-center shadow-xl border-4 border-white shrink-0 relative z-10 group-hover:scale-110 transition-transform">5</div>
-              <div class="flex-1 bg-white px-5 py-3 rounded-2xl shadow-md border border-slate-200/80 flex items-center justify-between">
-                <div>
-                  <span class="text-[9px] font-extrabold text-slate-900 uppercase tracking-widest block">Año 4 (2031)</span>
-                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">El Tambo Modelo y Transparente</h3>
-                </div>
-                <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300 roadmap-arrow"></i>
-              </div>
-            </button>
-            <div id="roadmap-content-5" class="roadmap-content hidden w-full pl-14 sm:pl-20 transition-all duration-300">
-              <div class="bg-white p-5 rounded-2xl shadow-lg border-2 border-slate-900/20 text-slate-700 space-y-2">
-                <span class="text-[10px] font-extrabold text-slate-900 uppercase tracking-widest block">Fase Consolidación</span>
-                <p class="text-xs sm:text-sm leading-relaxed">Evaluación cantonal con cabildo abierto de rendición de cuentas, consolidando un modelo municipal eficiente, honesto y de puertas abiertas.</p>
-              </div>
+            <div class="w-48 sm:w-64 h-36 sm:h-44 rounded-2xl overflow-hidden shadow-xl shrink-0 border-2 border-white/50 relative bg-white">
+              <img src="assets/img/galeria12.jpg" alt="Experiencia en El Tambo" class="w-full h-full object-cover">
             </div>
           </div>
         </div>
@@ -981,29 +284,14 @@
     </section>
   </main>
 
-  <!-- SECCIÓN FOOTER -->
-  <footer class="sec-footer relative overflow-hidden mt-12 py-10 px-4 bg-slate-900 text-white z-20 border-t border-slate-800 shadow-inner">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-300 text-center md:text-left">
-      <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
-        <span class="font-display text-white font-black text-sm sm:text-base tracking-wide">Miguel López Alcalde</span>
-        <span class="text-slate-400">© 2026. El Tambo, Cañar, Ecuador.</span>
-      </div>
-      <div class="flex items-center gap-5">
-        <a href="https://www.facebook.com/share/1Hq8umj994/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-all shadow-md group border border-slate-700" title="Facebook">
-          <i class="fa-brands fa-facebook text-[#1877F2] text-xl group-hover:scale-110 transition-transform"></i>
-        </a>
-        <a href="https://www.tiktok.com/@miguel_l78?_r=1&_t=ZS-9AfvGUDpd6C" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-all shadow-md group border border-slate-700" title="TikTok">
-          <i class="fa-brands fa-tiktok text-white text-lg group-hover:scale-110 transition-transform"></i>
-        </a>
-        <a href="https://www.instagram.com/miguel.lopez1912?srtk=OHRwZGl0ZHAxa2Nw" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-all shadow-md group border border-slate-700" title="Instagram">
-          <i class="fa-brands fa-instagram text-[#E4405F] text-xl group-hover:scale-110 transition-transform"></i>
-        </a>
-        <a href="https://chat.whatsapp.com/CqIVBBFbPhqBV8ubm4bNtJ?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-all shadow-md group border border-slate-700" title="WhatsApp">
-          <i class="fa-brands fa-whatsapp text-[#25D366] text-xl group-hover:scale-110 transition-transform"></i>
-        </a>
-      </div>
+  <!-- Pie de página institucional sin enlaces externos -->
+  <footer class="py-8 px-4 bg-slate-900 text-white relative z-20 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 text-center sm:text-left">
+      <span class="font-display text-white font-bold tracking-wide">Luis Miguel López · Partido Socialista Ecuatoriano (Lista 17)</span>
+      <span>Cantón El Tambo, Provincia del Cañar</span>
     </div>
   </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>
